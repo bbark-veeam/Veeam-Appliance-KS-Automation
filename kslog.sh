@@ -77,7 +77,7 @@ kslog_agent_banner() {
   printf '{\n'
   printf '  Veeam Appliance Kickstart \xe2\x80\x94 build agent\n'
   printf '  COMMUNITY TOOL \xe2\x80\x94 NOT an official Veeam product; not developed/supported by Veeam.\n'
-  printf '  Report issues: https://github.com/bbark-veeam/Appliance-KS-Automation/issues\n'
+  printf '  Report issues: https://github.com/bbark-veeam/Veeam-Appliance-KS-Automation/issues\n'
   printf '  Component: %s\n' "$component"
   printf '  Path to the executable module: %s\n' "$path"
   printf '  Kit version: %s\n' "$version"
@@ -98,7 +98,7 @@ kslog_job_header() {
   printf '===================================================================\n'
   printf 'Starting new log\n'
   printf 'Tool: [Veeam Appliance Kickstart \xe2\x80\x94 COMMUNITY TOOL, NOT an official Veeam product]\n'
-  printf 'Report issues: [https://github.com/bbark-veeam/Appliance-KS-Automation/issues]\n'
+  printf 'Report issues: [https://github.com/bbark-veeam/Veeam-Appliance-KS-Automation/issues]\n'
   printf 'MachineName: [%s], HostName: [%s], OS: [%s], CPU: [%s]\n' \
     "$(hostname 2>/dev/null)" "$(hostname 2>/dev/null)" "$(uname -sr 2>/dev/null)" "$(nproc 2>/dev/null || echo '?')"
   printf 'Process: [%s bit], PID: [%s], Run ID: [%s]\n' \

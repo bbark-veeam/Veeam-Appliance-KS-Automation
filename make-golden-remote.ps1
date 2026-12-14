@@ -96,7 +96,7 @@ try {
         "==================================================================="
         "Starting new log"
         "Tool: [Veeam Appliance Kickstart - COMMUNITY TOOL, NOT an official Veeam product]"
-        "Report issues: [https://github.com/bbark-veeam/Appliance-KS-Automation/issues]"
+        "Report issues: [https://github.com/bbark-veeam/Veeam-Appliance-KS-Automation/issues]"
         ("Module: [make-golden-remote.ps1] (Windows transport orchestrator). PID: [{0}], Host: [{1}]" -f $PID, $env:COMPUTERNAME)
         ("CmdLineParams: [BuildHost={0}; IsoPath={1}; OutputDir={2}]" -f $BuildHost, $iso.Name, $OutputDir)
         ""

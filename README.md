@@ -74,8 +74,11 @@ GitHub CLI ([`gh`](https://cli.github.com/)):
 
 ```bash
 gh attestation verify Veeam-Appliance-Kickstart-Kit-v<version>.zip \
-   --repo bbark-veeam/Appliance-KS-Automation
+   --repo bbark-veeam/Veeam-Appliance-KS-Automation
 ```
+
+Releases up to and including v2.3.0 were signed before the repository was renamed
+from `Appliance-KS-Automation`; verify those with `--repo bbark-veeam/Appliance-KS-Automation`.
 
 A successful check confirms the artifact came from this repo's release workflow (it
 needs no signing key on your side — verification uses GitHub's transparency log).
@@ -471,7 +474,10 @@ xorriso -as mkisofs -output lhr01-seed.iso -volid cidata -joliet -rock user-data
   1. Sign in, press **Esc** to return to the main menu, select **Advanced network** and press
      **Enter**. This opens the network connection editor.
   2. Under **Ethernet**, select **`cloud-init nic0`**, then select **Delete**. Leave the real
-     adapter (for example `ens34`) alone. Quit the editor.
+     adapter (for example `ens34`) alone. Quit the editor. Only delete a profile named
+     `cloud-init nic0`. On a correctly deployed appliance you will instead see a profile named
+     after the adapter (for example `cloud-init ens34`) next to `ens34`. That profile holds the
+     static IP, so do not delete it.
   3. Open **Network** again. The adapter is now listed; set the static IP there.
 
   Redeploying the appliance with a corrected seed (and a new `instance-id`) also works.

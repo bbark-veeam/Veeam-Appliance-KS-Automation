@@ -3,6 +3,15 @@
 Current version: see `VERSION`. Newest changes first. Each release is packaged as a
 versioned, retained build (see `builds/`).
 
+## New changes — 2026-12-14 (v2.3.1)
+- **Why this release: the GitHub repository was renamed.** It is now `bbark-veeam/Veeam-Appliance-KS-Automation` (was `Appliance-KS-Automation`). A release's provenance attestation records the repository name it was signed under, so v2.3.0 and earlier only verify against the old name. v2.3.1 is the same kit signed under the new name, so the verify command in the README works as written:
+  ```bash
+  gh attestation verify Veeam-Appliance-Kickstart-Kit-v2.3.1.zip --repo bbark-veeam/Veeam-Appliance-KS-Automation
+  ```
+  To verify an earlier release, use `--repo bbark-veeam/Appliance-KS-Automation`.
+- **No changes to how ISOs are built.** The build scripts and the graphical builder behave exactly as in v2.3.0. The "Report issues" link they print now points to the new repository name (the old one still redirects).
+- **README step 5a clarified:** on an appliance whose seed MAC matched no adapter, delete only the profile named `cloud-init nic0`. On a correctly deployed appliance you will see a profile named after the adapter (for example `cloud-init ens34`) instead; that one holds the static IP, so leave it alone.
+
 ## New changes — 2026-12-01 (v2.3.0)
 - **Veeam 13.2 ISOs are now supported.** Veeam 13.2 replaced the first-boot answer file: 13.0 and 13.1 read `/etc/veeam/vbr_init.cfg`, 13.2 reads a JSON file, `/opt/veeam/hostmanager/veeamhostmanager-init.cfg`, and ships its own first-boot service that applies it. The kit now detects which format the source ISO expects from its stock kickstart and writes that format. v2.2.2 refused 13.2 ISOs; v2.3.0 builds them.
   - **Nothing changes in how you use the kit.** The graphical builder, `make-golden-iso.sh` and `generate-secrets.sh` ask for the same settings and fill the same `unattended-block.tmpl`. On a 13.2 ISO, `build-appliance-iso.sh` converts those settings to JSON when it builds the ISO. The roles, disk layouts, hostname prefix, bring-your-own MFA keys, `veeamso` enable/disable and custom `%post` all work as before.
