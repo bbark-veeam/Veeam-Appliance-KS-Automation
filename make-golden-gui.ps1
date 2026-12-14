@@ -296,7 +296,7 @@ $TransportScript = {
             "==================================================================="
             "Starting new log"
             "Tool: [Veeam Appliance Kickstart - COMMUNITY TOOL, NOT an official Veeam product]"
-            "Report issues: [https://github.com/bbark-veeam/Appliance-KS-Automation/issues]"
+            "Report issues: [https://github.com/bbark-veeam/Veeam-Appliance-KS-Automation/issues]"
             ("Module: [make-golden-gui.ps1] (Windows non-interactive transport). PID: [{0}], Host: [{1}]" -f $PID, $env:COMPUTERNAME)
             ("CmdLineParams: [Backend={0}; Target={1}; Role={2}; IsoPath={3}; OutputDir={4}; PrepOnly={5}]" -f $BuildBackend, $(if ($BuildBackend -eq 'WSL') { if ($WslDistro) { "wsl:$WslDistro" } else { 'wsl:(default)' } } else { $BuildHost }), $Role, $iso.Name, $OutputDir, [bool]$PrepOnly)
             ""
